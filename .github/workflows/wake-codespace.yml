@@ -1,0 +1,33 @@
+name: Wake Codespace
+
+on:
+  schedule:
+    # প্রতি ৩০ মিনিট পরপর স্বয়ংক্রিয়ভাবে চেক করবে যে কোনো Codespace বন্ধ (Shutdown/Stopped) আছে কি না
+    - cron: "*/30 * * * *"
+  # GitHub Actions ট্যাব থেকে ম্যানুয়ালি 'Run workflow' বাটন চাপার সুযোগ দেবে
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start Codespace if stopped
+        env:
+          GH_TOKEN: ${{ secrets.CODESPACE_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          echo "Checking Codespaces list..."
+          CS_NAME=$(gh codespace list --json name,state --jq '.[] | select(.state=="Shutdown" or .state=="Stopped") | .name' | head -n 1)
+
+          if [ -n "$CS_NAME" ]; then
+            echo "Found stopped/shutdown codespace: $CS_NAME"
+            echo "Attempting to wake up $CS_NAME..."
+            gh codespace ssh -c "$CS_NAME" -- echo "awake"
+            echo "Codespace $CS_NAME wake command completed."
+          else
+            echo "No stopped or shutdown codespace found, or it is already running."
+          fi
