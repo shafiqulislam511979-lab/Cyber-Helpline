@@ -2,9 +2,8 @@ name: Wake Codespace
 
 on:
   schedule:
-    # প্রতি ৩০ মিনিট পরপর স্বয়ংক্রিয়ভাবে চেক করবে যে কোনো Codespace বন্ধ (Shutdown/Stopped) আছে কি না
-    - cron: "*/30 * * * *"
-  # GitHub Actions ট্যাব থেকে ম্যানুয়ালি 'Run workflow' বাটন চাপার সুযোগ দেবে
+    # প্রতি ১ ঘণ্টা অন্তর (প্রতি ঘণ্টার শুরুতে 00 মিনিটে) চলবে
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
