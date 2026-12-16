@@ -3,7 +3,7 @@ name: Wake Codespace
 on:
   schedule:
     # প্রতি ১ ঘণ্টা অন্তর (প্রতি ঘণ্টার শুরুতে 00 মিনিটে) চলবে
-    - cron: "0 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
